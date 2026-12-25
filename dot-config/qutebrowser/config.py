@@ -72,20 +72,21 @@ c.fonts.default_family = "IosevkaTermSlab Nerd Font Propo"
 # }}}
 # ======================= Search Engines ============= {{{
 c.url.searchengines = {
-    "g": "https://searx.be/search?q={}",
-    "DEFAULT": "https://www.google.com/search?q={}",
-    "a": "https://wiki.archlinux.org/?search={}",
-    "d": "https://duckduckgo.com/?q={}",
-    "i": "https://searx.be/search?q={}&language=it-IT",
-    "l": "https://libgen.is/search.php?req={}&open=0&res=100&view=detailed&phrase=1&column=title",
+    "DEFAULT": "https://startpage.com/sp/search?query={}",
+    "g":  "https://www.google.com/search?q={}",
+    "s":  "https://searx.be/search?q={}",
+    "a":  "https://wiki.archlinux.org/?search={}",
+    "d":  "https://duckduckgo.com/?q={}",
+    "i":  "https://searx.be/search?q={}&language=it-IT",
+    "l":  "https://libgen.is/search.php?req={}&open=0&res=100&view=detailed&phrase=1&column=title",
     "no": "https://search.nixos.org/options?packages&query={}",
     "np": "https://search.nixos.org/packages?packages&query={}",
     "nw": "https://nixos.wiki/index.php?search={}&title=Special%3ASearch&profile=default&fulltext=1",
     "hm": "https://mipmip.github.io/home-manager-option-search/?query={}",
-    "s": "https://startpage.com/sp/search?query={}",
-    "u": "https://www.urbandictionary.com/define.php?term={}",
-    "w": "https://en.wikipedia.org/?search={}",
-    "y": "https://yewtu.be/search?q={}",
+    "u":  "https://www.urbandictionary.com/define.php?term={}",
+    "w":  "https://en.wikipedia.org/?search={}",
+    "y":  "https://yewtu.be/search?q={}",
+    "yy": "https://www.youtube.com/results?search_query={}",
 }
 # }}}
 # ======================= Redline Insert Mode ============= {{{

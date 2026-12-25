@@ -51,14 +51,18 @@
 ;; }}}
 ;; ========= Bootstraps ========= {{{
 (setq dr/font-size 12
-      dr/main-font-family "Iosevka Nerd Font Mono"
-
-      dr/big-font-family "Iosevka Nerd Font Mono"
-      dr/serif-font-family "IosevkaTermSlab Nerd Font Propo"
-      dr/variable-pitch-font-family "Iosevka Nerd Font Propo"
+      dr/main-font-family "Liberation Mono"
+      dr/big-font-family "Liberation Mono"
+      dr/serif-font-family "Liberation Serif"
+      dr/variable-pitch-font-family "Liberation Sans"
+      ;; dr/main-font-family "Iosevka Nerd Font Mono"
+      ;; dr/big-font-family "Iosevka Nerd Font Mono"
+      ;; dr/serif-font-family "IosevkaTermSlab Nerd Font Mono"
+      ;; dr/variable-pitch-font-family "Iosevka Nerd Font Mono"
       dr/symbol-font-family "Symbols Nerd Font"
       dr/light-theme 'leuven
-      dr/dark-theme 'modus-vivendi
+      dr/dark-theme 'tokyo-night
+      dr/term-theme 'tokyo-night-day
       )
 
 (cond
@@ -85,6 +89,7 @@
       doom-theme dr/dark-theme
       compilation-scroll-output t
       line-spacing 2
+      tab-width 4
       scroll-margin 10
       delete-by-moving-to-trash t
       trash-directory "~/.local/share/Trash/files/"
@@ -103,11 +108,14 @@
 (setq auth-sources '("~/.local/share/authinfo.gpg"))
 ;; }}}
 ;; ========= Load Config Files ========= {{{
+(load! "./testing.el")
 (load! "load/org.el")
+(load! "load/mu4e.el")
 ;; (load! "load/erc.el")
 ;; (load! "load/nov.el")
 (load! "load/elfeed.el")
 ;; (load! "load/roam.el")
+(load! "load/gptel.el")
 
 ;; (load! "load/citations.el")
 ;; (load! "load/emms.el")
@@ -218,38 +226,41 @@
 ;; }}}
 ;; ========= Bindings ========= {{{
 (map!
- (:prefix "SPC a"   :desc "blink cursor"                  :n "b"   #'+nav-flash/blink-cursor)
+ (:prefix "SPC a"   :desc "Blink cursor"                  :n "b"   #'+nav-flash/blink-cursor)
  ;;
  (:prefix "SPC b"   :desc "+format/region"                :n "f"   #'+format/region)
  (:prefix "SPC b"   :desc "+format/buffer"                :n "F"   #'+format/buffer)
  ;;
- (:prefix "SPC d"   :desc "dired"                         :n "d"   #'dired)
- (:prefix "SPC d"   :desc "dired"                         :n "i"   #'image-dired)
+ (:prefix "SPC d"   :desc "Dired"                         :n "d"   #'dired)
+ (:prefix "SPC d"   :desc "Dired with icons"              :n "i"   #'image-dired)
  ;;
  ;; (:prefix "SPC h"   :desc "woman"                         :n "z"   #'woman)
  ;; (:prefix "C-h"     :desc "woman"                         :n "z"   #'woman)
- (:prefix "SPC h"   :desc "man"                           :n "h"   #'man)
- (:prefix "C-h"     :desc "man"                           :n "h"   #'man)
+ (:prefix "SPC h"   :desc "Man"                           :n "h"   #'man)
+ (:prefix "C-h"     :desc "Man"                           :n "h"   #'man)
  ;;
  (:prefix "SPC m"   :desc "+org-todo-yesterday"           :n "y"   #'org-todo-yesterday)
  ;;
- (:prefix "SPC o"   :desc "open elfeed"                   :n "n"   #'dr/start-elfeed)
- (:prefix "SPC o"   :desc "elfeed"                        :n "N"   #'elfeed)
+ (:prefix "SPC o"   :desc "Open elfeed"                   :n "n"   #'dr/start-elfeed)
+ (:prefix "SPC o"   :desc "Elfeed"                        :n "N"   #'elfeed)
  ;;
- (:prefix "SPC w"   :desc "doom-window-resize-hydra/body" :n "SPC" #'doom-window-resize-hydra/body)
- (:prefix "C-w"     :desc "doom-window-resize-hydra/body" :n "SPC" #'doom-window-resize-hydra/body)
+ (:prefix "SPC w"   :desc "Doom-window-resize-hydra/body" :n "SPC" #'doom-window-resize-hydra/body)
+ (:prefix "C-w"     :desc "Doom-window-resize-hydra/body" :n "SPC" #'doom-window-resize-hydra/body)
  ;;
- (:prefix "SPC t"   :desc "toggle light/dark theme"       :n "t"   #'dr/toggle-theme)
+ (:prefix "SPC t"   :desc "Toggle light/dark theme"       :n "t"   #'dr/toggle-theme)
  ;;
- (:prefix "SPC y"   :desc "hint copy link"                :n "y"   #'link-hint-copy-link)
- (:prefix "SPC y"   :desc "hint copy all link"            :n "a"   #'link-hint-copy-all-links)
- (:prefix "SPC y"   :desc "hint copy link at point"       :n "p"   #'link-hint-copy-link-at-point)
- (:prefix "SPC y"   :desc "hint copy multiple link"       :n "m"   #'link-hint-copy-multiple-links)
+ (:prefix "SPC y"   :desc "Hint copy link"                :n "y"   #'link-hint-copy-link)
+ (:prefix "SPC y"   :desc "Hint copy all link"            :n "a"   #'link-hint-copy-all-links)
+ (:prefix "SPC y"   :desc "Hint copy link at point"       :n "p"   #'link-hint-copy-link-at-point)
+ (:prefix "SPC y"   :desc "Hint copy multiple link"       :n "m"   #'link-hint-copy-multiple-links)
  ;;
- (:prefix "SPC TAB" :desc "vim motion workspace order"    :n "m"   #'workspace-move/body)
- (:prefix "SPC TAB" :desc "vim motion swap left"          :n "{"   #'+workspace/swap-left)
- (:prefix "SPC TAB" :desc "vim motion swap right"         :n "}"   #'+workspace/swap-right)
- (:prefix "SPC TAB" :desc "last workspace"                :n ";"   #'+workspace/other)
+ (:prefix "SPC TAB" :desc "Vim motion workspace order"    :n "m"   #'workspace-move/body)
+ (:prefix "SPC TAB" :desc "Vim motion swap left"          :n "{"   #'+workspace/swap-left)
+ (:prefix "SPC TAB" :desc "Vim motion swap right"         :n "}"   #'+workspace/swap-right)
+ (:prefix "SPC TAB" :desc "Last workspace"                :n ";"   #'+workspace/other)
+
+ (:prefix "SPC o l" :desc "History conversations"         :n "h"   #'dr/gptel-list-conversations)
+ (:prefix "SPC o l" :desc "Conversation folder"           :n "d"   #'dr/gptel-open-directory)
  )
 
 (evil-define-key 'normal dired-mode-map
@@ -274,3 +285,21 @@
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
 ;; }}}
+;; ========= Testing ========= {{{
+;; (defun my/load-theme-by-display ()
+;;   (mapc #'disable-theme custom-enabled-themes)
+;;   (load-theme (if (display-graphic-p)
+;;                   dr/dark-theme   ; GUI
+;;                   dr/term-theme)          ; terminal
+;;               t))
+
+;; (add-hook 'after-init-hook #'my/load-theme-by-display)
+;; (add-hook 'server-after-make-frame-hook
+;;           (lambda () (my/load-theme-by-display)))
+
+(use-package! tokyo-night
+  :ensure t
+  :config
+  (load-theme 'tokyo-night t))
+;; }}}
+

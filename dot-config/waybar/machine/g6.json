@@ -37,8 +37,10 @@
         "memory",
         "network#speed",
         "network#def",
+        "bluetooth",
         "disk#root",
         "wireplumber",
+        "backlight",
         "battery",
         "custom/uptime",
         "clock#date",
@@ -74,6 +76,10 @@
     ],
 
     "output": [
+        "RGT 0x1352 0x01010101",
+        "BNQ BenQ GW2470 7AG00620019",
+        "LG Electronics LG FHD 0x0004134D",
+
         "!eDP-1",
         "!BOE 0x0B76 Unknown",
 
@@ -81,10 +87,7 @@
         "!LG Electronics 2D FHD LG TV 0x01010101",
 
         "!LG Electronics LG FHD 0x000412A6",
-        "!BNQ BenQ BL2381T D3M0091801Q",
-
-        "BNQ BenQ GW2470 7AG00620019",
-        "LG Electronics LG FHD 0x0004134D"
+        "!BNQ BenQ BL2381T D3M0091801Q"
     ]
   }
 ]

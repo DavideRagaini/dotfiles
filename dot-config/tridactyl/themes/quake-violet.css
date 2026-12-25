@@ -149,3 +149,13 @@
     box-shadow: rgba(0, 0, 0, 0.75) 0px 0px 15px !important;
     opacity: 0.9;
 }
+
+/* Subtle alternating rows; preserve Quake's selection highlight. */
+#completions .option:not(.focused):nth-child(even) {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Let the row background show through URL cells. */
+#completions .option:not(.focused) .url {
+    background: transparent;
+}

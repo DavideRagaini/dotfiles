@@ -24,7 +24,7 @@
 ;; (package! dired-single)
 ;; (package! dired-open)
 ;; (package! calibredb)
-;; (package! org-download)
+(package! org-download)
 ;; (package! org-modern)
 (package! org-roam-bibtex)
   ;; :recipe (:host github :repo "org-roam/org-roam-bibtex"))

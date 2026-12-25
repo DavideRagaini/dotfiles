@@ -3,7 +3,12 @@
 alias \
     hm="home-manager" \
     nsh="nix-shell -p" \
-    nshu="nix-shell -I nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixpkgs-unstable -p"
+    nshu="nix-shell -I nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixpkgs-unstable -p" \
+    nix-system-clean="nix-clean && home-clean && nix-orphans && nix-wipe && hm-clean-old" \
+    nix-clean="sudo nix-collect-garbage --delete-older-than 30d" \
+    home-clean="home-manager expire-generations" \
+    nix-orphans="nix store gc && sudo nix store optimise" \
+    nix-wipe="sudo nix profile wipe-history --profile /tmp/profile --older-than 30d"
 
 nshr() {
     nix-shell -p "$1" --run "$@"
@@ -46,6 +51,13 @@ hmu() {
         home-manager switch 2>&1 |
         tee "$HOME/.local/hm_last.log"
     post_switch
+}
+
+nix_full_cleanup() {
+    nix-store --gc
+    nix-collect-garbage --delete-older-than 30d
+    nix-store --gc
+    nix-store --verify
 }
 
 dotfiles_deploy () {

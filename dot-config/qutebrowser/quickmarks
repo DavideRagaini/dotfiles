@@ -20,3 +20,4 @@ tmus http://localhost:8686/
 tmov http://localhost:7878/
 tbok http://localhost:8787/
 refin https://www.researchgate.net/post/How-to-set-a-reference-input-in-a-state-space-controller
+jellyfin https://jellyfin.sohomar.duckdns.org/web/#/home

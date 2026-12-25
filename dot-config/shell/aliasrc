@@ -131,6 +131,28 @@ modules_update() {
         xargs -I {} -0 git -C {} pull origin master
 }
 
+rdp() {
+    xfreerdp +dynamic-resolution +clipboard +auto-reconnect /fonts /gdi:hw /floatbar:show:fullscreen "$@"
+}
+
+dhcprenew() {
+    IF="$1"
+    nmcli con modify "$IF" ipv4.dhcp-send-release yes
+    sleep 1
+    nmcli con down "$IF"
+    sleep 2
+    nmcli con up "$IF"
+}
+
+dhcprenew6() {
+    IF="$1"
+    nmcli con modify "$IF" ipv6.dhcp-send-release yes
+    sleep 1
+    nmcli con down "$IF"
+    sleep 2
+    nmcli con up "$IF"
+}
+
 [ -f "$XINITRC" ] && alias startx="startx \$XINITRC"
 
 [ -x "$(command -v nvim)" ] && alias vim="nvim" vimdiff="nvim -d"

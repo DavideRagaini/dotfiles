@@ -1,9 +1,9 @@
 #!/bin/sh
 
 export BROWSER="firefox"
-export BROWSER2="qutebrowser"
 export BROWSER_PRIVATE="firefox --private-window"
-export EDITOR="emacsclient -nw"
+export EDITOR="nvim"
+# export EDITOR="emacsclient -nw"
 export FILE="lf"
 export READER="zathura"
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
@@ -77,8 +77,10 @@ export QT_QPA_PLATFORMTHEME="qt6ct"
 # export QT_STYLE_OVERRIDE = "adwaita-dark";
 # export QT_STYLE_OVERRIDE="gtk3"
 export RUSTUP_HOME="$XDG_DATA_HOME/rustup"
+# export FREERDP_ASKPASS="bemenu --password"
+export SSH_ASKPASS="bemenu --password"
 export SUDO_ASKPASS="bemenu --password"
-export SSH_ASKPASS=""
+# export SSH_ASKPASS=""
 # export TASKDATA="$XDG_DATA_HOME/task"
 # export TASKRC="$XDG_CONFIG_HOME/task/taskrc"
 # export TERM="xterm-24bit"
@@ -171,7 +173,7 @@ check_startup() {
     [ "$(tty)" = "/dev/tty1" ] &&
         [ -z "$(printenv WT_START)" ] &&
         export WM_START=1 &&
-        awk '{ exit ($1 > 30) }' /proc/uptime
+        awk '{ exit ($1 > 60) }' /proc/uptime
 }
 
 wayland_exports() {
@@ -216,7 +218,20 @@ start_sway() {
   export XKB_DEFAULT_LAYOUT=us
   export XKB_DEFAULT_VARIANT=altgr-intl
   # export XKB_DEFAULT_OPTIONS=compose:menu,level3:ralt_switch
-  XDG_CURRENT_DESKTOP=sway dbus-run-session sway -V > "$HOME/.local/logs/sway/$(date '+%F_%T').log" 2>&1
+  # XDG_CURRENT_DESKTOP=sway dbus-run-session sway -V > "$HOME/.local/logs/sway/$(date '+%F_%T').log" 2>&1
+  XDG_CURRENT_DESKTOP=sway sway -V > "$HOME/.local/logs/sway/$(date '+%F_%T').log" 2>&1
+}
+
+sway_profile_reload() {
+    if lsusb | grep -iq "Keychron"; then
+        PROFILE='work-dock'
+    elif lsusb | grep -iqE "(mile|velve)"; then
+        PROFILE='home-dock'
+    else
+        PROFILE='standalone'
+    fi
+    PROFILE_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/sway/profile"
+    echo "include $PROFILE_PATH/$PROFILE.conf" >"$PROFILE_PATH/selector.conf"
 }
 
 case "$HOSTNAME" in
@@ -225,14 +240,14 @@ case "$HOSTNAME" in
         export BEMENU_OPTS="--fb #24273a --ff #c6d0f5 --nb #24273a --nf #c6d0f5 --tb #24273a --hb #24273a --tf #e78284 --hf #e78284 --af #c6d0f5 --ab #24273a --bdr #ffffff --cf #e78284 --scf #e78284 --scb #24273a --fn 'Fantasque Sans Mono bold 12' --no-overlap --wrap --scrollbar autohide --width-factor 0.90 --fork --ifne --no-spacing -P '»' -p ' ~~~~~~ Select ~~~~~~ ' --hp 10 --monitor '-2'"
     ;;
     void)
-        XDG_RUNTIME_DIR="/run/user/$(id -u)"
+        XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR}/$(id -u)"
         export XDG_RUNTIME_DIR
     ;;
-esac
-
-case "$HOSTNAME" in
+    wldr)
+        sway_profile_reload
+    ;;
     jane|somaro)
-        export MPD_HOST="/run/user/1000/mpd/socket"
+        export MPD_HOST="${XDG_RUNTIME_DIR}/mpd/socket"
         export MPD_HOST="${XDG_RUNTIME_DIR}/mpd/socket"
 
         # export XCURSOR_SIZE=64

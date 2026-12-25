@@ -7,26 +7,77 @@
 # **** http://feeds.bbci.co.uk/news/rss.xml
 # ** [[https://dyn.keepa.com/v2/user/rss/?feed=3s870pff177ohgninibgq9g0jpbu9n5r][keepa]]
 ** Blogs :blogs:
-*** [[https://simonwillison.net/series/using-llms.atom][Simon Willison Using LLMs]]
-*** [[https://www.gingerbill.org/article/index.xml][GingerBill]]
+*** [[https://simonwillison.net/series/using-llms.atom][Blogs - Simon Willison Using LLMs]]
+*** [[https://www.gingerbill.org/article/index.xml][Blogs - GingerBill]]
 # *** [[https://www.ansa.it/canale_tecnologia/notizie/tecnologia_rss.xml][Ansa Tecnologia]]
 # *** [[https://www.ansa.it/sito/notizie/economia/economia_rss.xml][Ansa Economia]]
-*** https://feeds.feedburner.com/ThePragmaticEngineer
+*** [[https://feeds.feedburner.com/ThePragmaticEngineer][Blog - The Pragmatic Engineer]]
 *** https://browser.engineering/rss.xml
 *** https://eieio.games/feed.xml
-*** [[https://www.acn.gov.it/portale/feedrss/-/journal/rss/20119/723192][ACN]]
-** Fortinet :work:
-*** https://feeds.fortinet.com/fortinet/press-releases
-*** https://feeds.fortinet.com/fortinet/customers
-*** https://feeds.fortinet.com/fortinet/blog/threat-research
-*** https://feeds.fortinet.com/fortinet/blog/business-and-technology
-*** https://feeds.fortinet.com/fortinet/blog/industry-trends
-*** https://pub.kb.fortinet.com/rss/firmware.xml
 
 # *** https://xeiaso.net/blog.rss :cs:
 # *** https://opensource.com/taxonomy/term/6803/feed :lnx:
 # *** https://www.topbug.net/blog/category/unix-variants/gnu-lnx/feed/ :lnx:
 # *** https://www.righto.com/feeds/posts/default :el:
+** Changelogs
+*** [[https://www.acn.gov.it/portale/feedrss/-/journal/rss/20119/723192][CyberSecurity - ACN]]
+*** Mikrotik :work:
+**** [[https://cdn.mikrotik.com/routeros/latest-stable-and-long-term.rss][Stable and longterm releases]] :work:
+**** [[https://cdn.mikrotik.com/web-assets/supportsec/rss.xml][Security]] :work:
+**** [[https://cdn.mikrotik.com/routeros/latest-development.rss][Development]] :work:
+**** [[https://cdn.mikrotik.com/routeros/latest-testing.rss][Testing]] :work:
+*** Peplink :work:
+**** [[https://forum.peplink.com/latest.rss][Latest]] :work:
+**** [[https://forum.peplink.com/c/announcements/firmware-releases/136.rss][Firmware releases]] :work:
+*** Fortinet :work:
+**** https://docs.fortine.com/feeds/latest.rss :work:
+**** https://support.fortinet.com/rss/firmware.xml :work:
+**** https://filestore.fortinet.com/fortiguard/rss/outbreakalert.xml :work:
+**** https://feeds.fortinet.com/fortinet/press-releases :work:
+**** https://feeds.fortinet.com/fortinet/customers :work:
+**** https://feeds.fortinet.com/fortinet/blog/threat-research :work:
+**** https://feeds.fortinet.com/fortinet/blog/business-and-technology :work:
+**** https://feeds.fortinet.com/fortinet/blog/industry-trends :work:
+**** https://pub.kb.fortinet.com/rss/firmware.xml :work:
+*** Sophos :work:
+**** [[https://news.sophos.com/en-us/category/threat-research/feed/][Threat Research]] :work:
+**** [[https://news.sophos.com/en-us/category/security-operations/feed/][Security Operations]] :work:
+**** [[https://www.sophos.com/en-us/category/products-services/feed][Products & Services]] :work:
+**** [[https://www.sophos.com/security-advisories/feed][Security Advisories]] :work:
+**** [[https://nakedsecurity.sophos.com/feed/][Naked Security]] :work:
+*** Linux :work:
+**** [[https://www.ubuntu.com/usn/atom.xml][Ubuntu]] :work:
+**** [[https://discourse.nixos.org/c/announcements/security/56.rss][Nixos]] :work:
+*** Microsoft :work:
+**** [[https://www.microsoft.com/security/blog/feed/?/][Security]] :work:
+**** [[https://technet.microsoft.com/en-us/security/rss/advisory][Security Advisory]] :work:
+*** Mdaemon
+**** [[https://mdaemon.com/community/forums/security-gateway][Security Gateway Release Announcements]]
+**** [[https://blog.mdaemon.com/tag/securitygateway/rss.xml][Security Gateway Blog]]
+*** [[http://feeds.arstechnica.com/arstechnica/security][Ars Technica]]
+*** [[http://thehackernews.com/feeds/posts/default][The Hacker News]]
+*** [[http://www.zdnet.com/topic/security/rss.xml][ZDNet Security]]
+*** [[https://0dayfans.com/feed.rss][0dayfans]]
+*** [[https://blog.malwarebytes.com/feed/][Malwarebytes Labs]]
+*** [[https://feeds.feedburner.com/eset/blog][WeLiveSecurity]]
+*** [[https://grahamcluley.com/feed/][Graham Cluley]]
+*** [[https://isc.sans.edu/rssfeed_full.xml][SANS Internet Storm Center]]
+*** [[https://krebsonsecurity.com/feed/][Krebs on Security]]
+*** [[https://medium.com/feed/@magoo/][Ryan McGeehan (Startup Security)]]
+*** [[https://medium.com/feed/starting-up-security][Starting Up Security]]
+*** [[https://medium.com/feed/threat-intel/][Symantec Threat Intel]]
+*** [[https://podcast.darknetdiaries.com/][Darknet Diaries]]
+*** [[https://securelist.com/feed/][Securelist]]
+*** [[https://threatpost.com/feed/][ThreatPost]]
+*** [[https://www.schneier.com/blog/atom.xml][Bruce Schneier]]
+*** [[https://www.schneier.com/feed/atom/][Schneier on Security]]
+*** [[https://www.theregister.co.uk/security/headlines.atom][The Register - Security]]
+*** [[https://www.troyhunt.com/rss/][Troy Hunt]]
+*** [[https://www.usom.gov.tr/rss/duyuru.rss][USOM 1]]
+*** [[https://www.usom.gov.tr/rss/tehdit.rss][USOM 2]]
+*** [[https://www.us-cert.gov/ncas/current-activity.xml][US-CERT]]
+*** [[https://community.hudu.com/rss/eT6IH0u6b2JD/posts][Hudu]]
+*** [[https://www.cambiumnetworks.com/feed/][Cambium Networks]]
 ** Podcasts :F:pod:
 *** [[https://youtube.com/feeds/videos.xml?channel_id=UCMOiTfbUXxUFqJJtCQGHrrA][Michele Boldrin]] :w:
 *** [[https://youtube.com/feeds/videos.xml?channel_id=UCa2C45YKJGkXr9jQV2TYAkA][Mirko Campochiari]]
@@ -172,7 +223,7 @@
 *** [[https://nixos.org/blog/announcements-rss.xml][NixOS Announcements]] :w:
 *** [[https://nixos.org/blog/stories-rss.xml][NixOS Stories]]
 *** [[https://twitchrss.appspot.com/vodonly/somecodingguy][somecodingguy]] :w:
-*** [[https://github.com/arkenfox/user.js/releases.atom][arkenfox]] :h:release:
+*** [[https://github.com/arkenfox/user.js/releases.atom][arkenfox]] :h:releases:
 *** [[https://keepassxc.org/blog/feed.xml][KeePassXC]] :h:
 *** [[https://kodi.tv/rss.xml][Kodi]]
 # *** [[https://ffmpeg.org/main.rss][ffmpeg]]
@@ -180,7 +231,8 @@
 **** [[https://github.com/qtile/qtile/releases.atom][qtile]]
 **** [[https://github.com/swaywm/sway/releases.atom][sway]]
 *** mpv :mpv:
-**** [[https://github.com/mpv-player/mpv/releases.atom][mpv]] :release:
+**** [[https://github.com/mpv-player/mpv/releases.atom][mpv]] :releases:
+**** [[https://github.com/Dashlane/dashlane-cli/releases.atom][dashlane-dcli]] :releases:
 **** Commits :commits:
 ***** [[https://github.com/ferreum/mpv-skipsilence/commits.atom][ferreum/mpv-skipsilence]]
 ***** [[https://github.com/po5/thumbfast/commits.atom][po5/thumbfast]]
